@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Measure Neuromorphic and Edge AI Claims | Spiyk</title>
+<meta name="description" content="Use NeuroBench for hardware-independent metrics, measure energy on real boards, and report results so that others can check them.">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://spiyk.github.io/hardware/guides/measuring-claims.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spiyk">
+<meta property="og:title" content="How to Measure Neuromorphic and Edge AI Claims | Spiyk">
+<meta property="og:description" content="Use NeuroBench for hardware-independent metrics, measure energy on real boards, and report results so that others can check them.">
+<meta property="og:url" content="https://spiyk.github.io/hardware/guides/measuring-claims.html">
+<meta property="og:image" content="https://spiyk.github.io/og-image.png">
+<meta property="og:image:alt" content="Spiyk logo: a purple brain connected to a computer mouse, with the tagline Open, low-cost neuromorphic computing for everyone.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">SPIYK</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/learning-path.html">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/" class="here" aria-current="page">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
+    <a href="https://github.com/spiyk">GitHub</a>
+  </nav>
+</header>
+<main class="lesson">
+<p class="meta" aria-label="Breadcrumb"><a href="/hardware/">Hardware</a> &rsaquo; Guides &rsaquo; Measuring claims</p>
+<h1>Measuring claims</h1>
+<p class="meta">Last checked: November 2026</p>
+
+<p>A claim such as "event-driven processing is more efficient" can be checked. This guide shows what to measure, with free tools first.</p>
+
+<h2>NeuroBench: metrics you can compute without hardware</h2>
+<p>NeuroBench is an open-source benchmark framework for neuromorphic algorithms and systems, published in <i>Nature Communications</i> in February 2025. It works with PyTorch and snnTorch models and has both hardware-independent and hardware-dependent settings. Its metrics include model footprint, connection sparsity, activation sparsity, and counts of synaptic operations.</p>
+<p>An example from NeuroBench's own Speech Commands example run (not a general result) shows why you should measure:</p>
+<div class="tablewrap"><table>
+<tr><th>Metric</th><th>ANN</th><th>SNN</th></tr>
+<tr><td>Accuracy</td><td>86.5%</td><td>84.8%</td></tr>
+<tr><td>Footprint</td><td>109,228</td><td>583,900</td></tr>
+<tr><td>Activation sparsity</td><td>0.385</td><td>0.968</td></tr>
+<tr><td>Effective operations</td><td>About 1.75 million multiply-accumulates</td><td>About 3.56 million accumulates</td></tr>
+</table></div>
+<p>The SNN's activations are far sparser and its operations are simple accumulates, but there are more of them, the model is larger, and accuracy is a little lower. Whether it wins depends on whether the hardware can exploit the sparsity. Neuromorphic does not automatically mean better.</p>
+
+<h2>Measuring energy on a real board</h2>
+<ul>
+  <li>Energy is voltage times current over time. Measure the board's supply current while it runs the task, and also at idle.</li>
+  <li>Low-cost current-sense modules (INA219 or INA226 class) and USB power meters can give useful comparisons between runs. Check their range and resolution: they are weak at very small currents.</li>
+  <li>Repeat each measurement and report the spread, not one number.</li>
+  <li>Simulators cannot give energy figures.</li>
+</ul>
+
+<h2>A report template</h2>
+<ul>
+  <li>The task, dataset and accuracy target</li>
+  <li>The model and how it was quantized</li>
+  <li>The platform: board or simulator, with tool and library versions and the date</li>
+  <li>The metrics, with the method for each</li>
+  <li>The raw data and scripts, linked</li>
+  <li>The limits: what this does not show</li>
+</ul>
+<p class="note">Report what you find even if the SNN does not win. A result that others can repeat is worth more than a flattering one.</p>
+</main>
+<footer>
+  Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
+</footer>
+</body>
+</html>

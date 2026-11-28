@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulators for Embedded Rust and FPGA Experiments | Spiyk</title>
+<meta name="description" content="Which simulator to use for which job in neuromorphic and edge-AI experiments, and what no simulator can tell you.">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://spiyk.github.io/hardware/guides/simulators.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spiyk">
+<meta property="og:title" content="Simulators for Embedded Rust and FPGA Experiments | Spiyk">
+<meta property="og:description" content="Which simulator to use for which job in neuromorphic and edge-AI experiments, and what no simulator can tell you.">
+<meta property="og:url" content="https://spiyk.github.io/hardware/guides/simulators.html">
+<meta property="og:image" content="https://spiyk.github.io/og-image.png">
+<meta property="og:image:alt" content="Spiyk logo: a purple brain connected to a computer mouse, with the tagline Open, low-cost neuromorphic computing for everyone.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">SPIYK</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/learning-path.html">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/" class="here" aria-current="page">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
+    <a href="https://github.com/spiyk">GitHub</a>
+  </nav>
+</header>
+<main class="lesson">
+<p class="meta" aria-label="Breadcrumb"><a href="/hardware/">Hardware</a> &rsaquo; Guides &rsaquo; Simulators</p>
+<h1>Simulators</h1>
+<p class="meta">Last checked: November 2026</p>
+
+<p>No single simulator does everything. Choose by what you need to learn, and keep the number of tools small.</p>
+
+<h2>The options</h2>
+<div class="tablewrap"><table>
+<tr><th>Tool</th><th>What it is</th><th>Good for</th><th>Limits</th></tr>
+<tr><td>Tests on your PC</td><td>Run the core code with <code>cargo test</code> or a Verilog simulator such as Icarus Verilog</td><td>Checking correctness bit by bit, with no dependence on any vendor</td><td>Says nothing about the board</td></tr>
+<tr><td>Wokwi</td><td>Browser and VS Code simulator. The Rust on ESP book lists support for ESP32, C3, C6, H2, S2 and S3. Free for personal use according to sources I read</td><td>Visual, shareable demonstrations with parts such as LEDs and sensors</td><td>Check its licence and terms before relying on it, and they can change. Timing and power are not reliable</td></tr>
+<tr><td>Espressif's QEMU fork</td><td>Open-source emulator maintained by Espressif</td><td>Automated checks without an account</td><td>Not all peripherals. Espressif says it does not provide support. Which chips are covered differs between sources, so read the current README</td></tr>
+<tr><td>Renode</td><td>Open-source emulator by Antmicro, with Robot Framework tests and a Rust crate (<code>hilt</code>) for testing firmware</td><td>Scripted, repeatable firmware tests in CI</td><td>Steeper to learn. I could not confirm support for specific ESP32 boards</td></tr>
+<tr><td>DigitalJS</td><td>Runs Verilog in the browser using a WebAssembly build of Yosys</td><td>Seeing a small circuit and its signals with nothing installed</td><td>Functional only; slow for large designs</td></tr>
+<tr><td>YoWASP</td><td>WebAssembly builds of Yosys and nextpnr, including iCE40</td><td>Resource and timing reports without installing tools</td><td>Large downloads: I saw about 16 MB for a Yosys build and about 72 MB for the nextpnr-ice40 package, so check before using on a slow connection</td></tr>
+<tr><td>Velxio</td><td>A new open-source simulator, reported in 2026</td><td>Worth watching</td><td>Maturity unknown. Do not depend on it yet</td></tr>
+</table></div>
+
+<h2>A layered approach</h2>
+<ol>
+  <li><b>PC tests first.</b> A neuron needs little more than a CPU and a serial output, so most correctness can be checked here.</li>
+  <li><b>One simulator for people</b>, such as Wokwi, for demonstrations.</li>
+  <li><b>One open-source tool for automation</b>, chosen after a one-day trial.</li>
+  <li><b>A real board last</b>, for measurements.</li>
+</ol>
+
+<h2>What no simulator can tell you</h2>
+<ul>
+  <li>Real timing, and timing margins on a real clock.</li>
+  <li>Power or energy.</li>
+  <li>Behaviour with real sensors, noise and wiring.</li>
+</ul>
+<p class="note">Simulators are made by third parties, and their terms and features change. Name the tool and its version whenever you report a result.</p>
+</main>
+<footer>
+  Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
+</footer>
+</body>
+</html>

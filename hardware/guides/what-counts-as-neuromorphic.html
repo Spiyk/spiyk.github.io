@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Counts as Neuromorphic? A Practical Checklist | Spiyk</title>
+<meta name="description" content="There is no "100% neuromorphic" test. Use this checklist to say exactly which neuromorphic properties a project shows, and how to word the claim.">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://spiyk.github.io/hardware/guides/what-counts-as-neuromorphic.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spiyk">
+<meta property="og:title" content="What Counts as Neuromorphic? A Practical Checklist | Spiyk">
+<meta property="og:description" content="There is no "100% neuromorphic" test. Use this checklist to say exactly which neuromorphic properties a project shows, and how to word the claim.">
+<meta property="og:url" content="https://spiyk.github.io/hardware/guides/what-counts-as-neuromorphic.html">
+<meta property="og:image" content="https://spiyk.github.io/og-image.png">
+<meta property="og:image:alt" content="Spiyk logo: a purple brain connected to a computer mouse, with the tagline Open, low-cost neuromorphic computing for everyone.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">SPIYK</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/learning-path.html">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/" class="here" aria-current="page">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
+    <a href="https://github.com/spiyk">GitHub</a>
+  </nav>
+</header>
+<main class="lesson">
+<p class="meta" aria-label="Breadcrumb"><a href="/hardware/">Hardware</a> &rsaquo; Guides &rsaquo; What counts as neuromorphic?</p>
+<h1>What counts as neuromorphic?</h1>
+<p class="meta">Last checked: November 2026</p>
+
+<p>There is no agreed test for "100% neuromorphic". It is better to treat neuromorphic computing as a set of properties. Systems that are called neuromorphic differ widely: SpiNNaker runs neuron models in software on many small ARM cores, Loihi and Akida are digital event-driven designs, and BrainScaleS is mixed analog and digital.</p>
+
+<h2>The properties</h2>
+<ul>
+  <li><b>Spikes or events</b> instead of dense numbers on every step.</li>
+  <li><b>Event-driven work:</b> computation happens when something happens.</li>
+  <li><b>Memory close to compute</b> rather than one shared memory behind one processor.</li>
+  <li><b>Many simple units</b> working in parallel or asynchronously.</li>
+  <li><b>Low-precision arithmetic</b> such as small integers.</li>
+  <li><b>Energy measured on real hardware</b>, not assumed.</li>
+</ul>
+
+<h2>Where common platforms stand</h2>
+<div class="tablewrap"><table>
+<tr><th>Platform</th><th>Spiking or event-driven algorithm</th><th>Memory close to compute</th><th>Parallel or asynchronous</th><th>Low precision</th></tr>
+<tr><td>Browser or PC simulation</td><td>Yes</td><td>No</td><td>Emulated</td><td>Yes (emulated)</td></tr>
+<tr><td>Microcontroller (for example ESP32)</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Your own design on a small FPGA</td><td>Yes</td><td>Depends on the design</td><td>Depends, limited by size</td><td>Yes, any width</td></tr>
+<tr><td>Real neuromorphic hardware</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</table></div>
+<p>Energy can be measured on any real board. It cannot be measured in a simulator.</p>
+
+<h2>A note on von Neumann</h2>
+<p>A microcontroller is a stored-program processor: it fetches instructions and data from memory and runs them in order. An FPGA is different. It is a fabric of configurable logic with no instruction stream of its own. Whether a design on it is von Neumann-like depends on what you build: a soft CPU is, a fixed event-driven datapath with local memory is not. A small FPGA such as the iCE40UP5K is limited in size, not in kind.</p>
+
+<h2>How to word a claim</h2>
+<div class="tablewrap"><table>
+<tr><th>What you did</th><th>You may write</th><th>Do not write</th></tr>
+<tr><td>Ran it in a browser or on a PC</td><td>"Neuromorphic-style spiking network, simulated"</td><td>"Neuromorphic hardware"</td></tr>
+<tr><td>Ran it on an ESP32-class board</td><td>"Spiking network on a conventional microcontroller, measured on [board]"</td><td>"Neuromorphic chip"</td></tr>
+<tr><td>Built your own FPGA design</td><td>"Digital spiking-network accelerator prototype on an FPGA, measured on [board]"</td><td>"100% neuromorphic"</td></tr>
+<tr><td>Ran on real neuromorphic hardware through remote access</td><td>"Executed on [system] via [provider], [date]"</td><td>Energy claims you did not measure or source</td></tr>
+<tr><td>Quote someone else's measurement</td><td>"[Source] reports ..."</td><td>Presenting it as your own</td></tr>
+</table></div>
+<p class="note">Write "fabricated chip" only when you hold the chip. A design that passes a chip-design flow is a hardened design, not a chip.</p>
+
+<h2>Related guides</h2>
+<p><a href="/hardware/guides/measuring-claims.html">Measuring claims</a> · <a href="/hardware/guides/remote-neuromorphic-hardware.html">Remote access to real neuromorphic hardware</a></p>
+</main>
+<footer>
+  Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
+</footer>
+</body>
+</html>

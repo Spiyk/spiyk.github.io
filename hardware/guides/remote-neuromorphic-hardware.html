@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Access to Real Neuromorphic Hardware | Spiyk</title>
+<meta name="description" content="Ways to run experiments on real neuromorphic hardware without buying it: free test access, cloud services and vendor programs, with the conditions.">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://spiyk.github.io/hardware/guides/remote-neuromorphic-hardware.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spiyk">
+<meta property="og:title" content="Remote Access to Real Neuromorphic Hardware | Spiyk">
+<meta property="og:description" content="Ways to run experiments on real neuromorphic hardware without buying it: free test access, cloud services and vendor programs, with the conditions.">
+<meta property="og:url" content="https://spiyk.github.io/hardware/guides/remote-neuromorphic-hardware.html">
+<meta property="og:image" content="https://spiyk.github.io/og-image.png">
+<meta property="og:image:alt" content="Spiyk logo: a purple brain connected to a computer mouse, with the tagline Open, low-cost neuromorphic computing for everyone.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">SPIYK</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/learning-path.html">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/" class="here" aria-current="page">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
+    <a href="https://github.com/spiyk">GitHub</a>
+  </nav>
+</header>
+<main class="lesson">
+<p class="meta" aria-label="Breadcrumb"><a href="/hardware/">Hardware</a> &rsaquo; Guides &rsaquo; Remote access to real neuromorphic hardware</p>
+<h1>Remote access to real neuromorphic hardware</h1>
+<p class="meta">Last checked: November 2026</p>
+
+<p>You do not have to own a neuromorphic chip to run an experiment on one. Several providers offer remote access. Conditions change, so read each provider's own page before you plan around it.</p>
+
+<h2>EBRAINS: SpiNNaker and BrainScaleS</h2>
+<p>The EBRAINS neuromorphic platform offers access to the SpiNNaker system in Manchester and the BrainScaleS system in Heidelberg. Its pages say access is free for tests and for accepted research projects, and the SpiNNaker page says test access is free and needs no project description.</p>
+<p>The process described on its pages: create a free EBRAINS account, then email the neuromorphic team with your username. They set up a workspace with a test quota and examples.</p>
+<p class="note">What I could not confirm: whether independent individuals without an institution are accepted, how long it takes, and how large the quota is. The email address and steps are on the EBRAINS "Getting access" page; use that page, not this one.</p>
+
+<h2>BrainChip Akida</h2>
+<p>BrainChip has a cloud platform for developers that gives access to Akida hardware without owning it. I did not find its pricing or any free tier. BrainChip's MetaTF software was announced as free of charge in October 2026.</p>
+
+<h2>SpiNNcloud</h2>
+<p>SpiNNcloud Systems has announced SpiNNaker 2 as a cloud service. It is commercial; I did not find prices.</p>
+
+<h2>Innatera</h2>
+<p>Innatera opened a Developer Program for its Pulsar processor in November 2026, with hardware and tools offered through DigiKey. Check the price and terms there.</p>
+
+<h2>Simulators from vendors and open-source projects</h2>
+<p>Free tools such as Intel Lava, SynSense Rockpool and BrainChip MetaTF model real chips on your own computer. Results from them are simulations under a chip's constraints. They are not runs on the chip.</p>
+
+<h2>How to word a result</h2>
+<ul>
+  <li>Ran on real hardware remotely: "Executed on [system] via [provider], [date]."</li>
+  <li>Used a vendor simulator: "Simulated under [chip] constraints with [tool and version]."</li>
+  <li>State what was measured and what was not. Power is often not available remotely.</li>
+</ul>
+
+<h2>Practical cautions</h2>
+<ul>
+  <li>Queues, quotas and terms are set by the provider and change.</li>
+  <li>Each system has its own software. Your own code will probably not run unchanged, so start with the provider's official examples.</li>
+  <li>Results from different systems are not directly comparable unless the model and task are the same.</li>
+</ul>
+</main>
+<footer>
+  Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
+</footer>
+</body>
+</html>
