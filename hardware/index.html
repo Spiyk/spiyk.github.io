@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware: Neuromorphic and Edge AI on Real Devices | Spiyk</title>
+<meta name="description" content="Guides for running spiking-network ideas on microcontrollers and FPGAs, and for reaching real neuromorphic hardware. Start free; real hardware is optional.">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://spiyk.github.io/hardware/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spiyk">
+<meta property="og:title" content="Hardware: Neuromorphic and Edge AI on Real Devices | Spiyk">
+<meta property="og:description" content="Guides for running spiking-network ideas on microcontrollers and FPGAs, and for reaching real neuromorphic hardware. Start free; real hardware is optional.">
+<meta property="og:url" content="https://spiyk.github.io/hardware/">
+<meta property="og:image" content="https://spiyk.github.io/og-image.png">
+<meta property="og:image:alt" content="Spiyk logo: a purple brain connected to a computer mouse, with the tagline Open, low-cost neuromorphic computing for everyone.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">SPIYK</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/learning-path.html">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/" class="here" aria-current="page">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
+    <a href="https://github.com/spiyk">GitHub</a>
+  </nav>
+</header>
+<main>
+<div class="hero">
+  <h1>Hardware</h1>
+  <p>Guides for running spiking-network ideas on microcontrollers and FPGAs, and for reaching real neuromorphic hardware. You start free, in your browser and on your PC. Buying hardware is optional.</p>
+</div>
+
+<section>
+  <h2>Guides</h2>
+  <div class="card"><h3><a href="/hardware/guides/what-counts-as-neuromorphic.html">What counts as neuromorphic?</a></h3><p>There is no "100% neuromorphic" test. A checklist for saying exactly what a project shows, and how to word the claim.</p></div>
+  <div class="card"><h3><a href="/hardware/guides/choosing-hardware.html">Choosing hardware</a></h3><p>ESP32-class boards, a small iCE40 FPGA or real neuromorphic hardware: what each offers, with sources and clearly marked estimates.</p></div>
+  <div class="card"><h3><a href="/hardware/guides/simulators.html">Simulators</a></h3><p>Which simulator to use for which job, and what no simulator can tell you.</p></div>
+  <div class="card"><h3><a href="/hardware/guides/remote-neuromorphic-hardware.html">Remote access to real neuromorphic hardware</a></h3><p>Free test access and cloud options, with the conditions and the unknowns.</p></div>
+  <div class="card"><h3><a href="/hardware/guides/measuring-claims.html">Measuring claims</a></h3><p>NeuroBench, energy measurement and a report template, so that results can be checked.</p></div>
+</section>
+
+<section>
+  <h2>How every project will be organised</h2>
+  <p>Each hardware project moves through the same levels, so you can stop wherever your budget ends and still learn something real.</p>
+  <div class="tablewrap"><table>
+  <tr><th>Level</th><th>What you do</th><th>What you need</th></tr>
+  <tr><td>0</td><td>Try the idea in a browser playground</td><td>A browser</td></tr>
+  <tr><td>1</td><td>Run the core code as tests on your PC and check it bit by bit against a Python reference</td><td>A computer</td></tr>
+  <tr><td>2</td><td>Run the firmware or design in a simulator</td><td>Free tools</td></tr>
+  <tr><td>3</td><td>Run it on one low-cost board (optional)</td><td>One board</td></tr>
+  <tr><td>4</td><td>Run it on real neuromorphic hardware remotely (optional)</td><td>Provider's terms apply</td></tr>
+  <tr><td>5</td><td>Run it on your own neuromorphic kit (optional)</td><td>A costly kit</td></tr>
+  </table></div>
+  <p class="note">Levels 0 to 2 use free tools. Simulators are made by third parties and their terms can change, so check them before relying on them.</p>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <p>In preparation: Rust on an ESP32-class board, and a neuron on an iCE40 FPGA. They will appear here only after they have been built, tested and checked against the Python reference.</p>
+</section>
+
+<section>
+  <h2>How results are labelled</h2>
+  <ul>
+    <li>Simulation results are never presented as hardware results.</li>
+    <li>Timing, memory and power numbers come only from real boards, with the method stated.</li>
+    <li>Estimates are marked as estimates.</li>
+    <li>Every page shows when it was last checked.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
+</footer>
+</body>
+</html>
