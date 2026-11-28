@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | Spiyk</title>
 <meta name="description" content="Who builds Spiyk, why it exists, and how the site is made.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 <link rel="canonical" href="https://spiyk.github.io/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spiyk">
@@ -18,13 +18,14 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="index.html">SPIYK</a>
+  <a class="logo" href="/">SPIYK</a>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="learning-path.html">Learning path</a>
-    <a href="lif-neuron-playground/">Neuron playground</a>
-    <a href="snn-network-playground/">Network playground</a>
-    <a href="roadmap.html">Roadmap</a>
+    <a href="/">Home</a>
+    <a href="/learning-path.html">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
     <a href="https://github.com/spiyk">GitHub</a>
   </nav>
 </header>
@@ -47,6 +48,23 @@
 <section>
   <h2>How this site is made</h2>
   <p>Spiyk is built in the open. The lessons, the playgrounds and the code of this site live in public GitHub repositories, and every change is recorded in their commit history. What matters for readers is how the material is checked.</p>
+
+  <h3>How the numbers are checked</h3>
+  <ul>
+    <li>Numbers in the lessons come from running the playgrounds' own code, not from memory.</li>
+    <li>The network playground's JavaScript is compared step by step with an independent Python implementation on several parameter sets. The test script is in its repository.</li>
+    <li>Worked examples, such as the spike timings in Lessons 2 and 3, are recomputed with a separate script.</li>
+    <li>Hardware guides name their sources and show a "last checked" date. Prices, access terms and tool versions change, so check the provider's own page before relying on them.</li>
+    <li>Each lesson shows when it was last checked.</li>
+  </ul>
+
+  <h3>What to keep in mind</h3>
+  <ul>
+    <li>The lessons are early versions and have not been reviewed by a domain expert. They simplify.</li>
+    <li>The playgrounds are teaching models, not copies of any specific chip or device.</li>
+    <li>Results shown are illustrations from fixed settings, such as one random seed. They are not benchmarks.</li>
+    <li>Figures marked as estimates in the guides are back-of-envelope arithmetic, not measurements.</li>
+  </ul>
 </section>
 
 <section>
@@ -56,7 +74,7 @@
 </main>
 <footer>
   Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
- <a href="about.html">About this site</a>.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
 </footer>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiyk: Learn Neuromorphic Computing and Spiking Neural Networks</title>
 <meta name="description" content="Free, open-source lessons and browser playgrounds for spiking neural networks (SNNs), neuromorphic computing and edge AI. No install, no expensive hardware.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 <link rel="canonical" href="https://spiyk.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spiyk">
@@ -23,13 +23,14 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="index.html">SPIYK</a>
+  <a class="logo" href="/">SPIYK</a>
   <nav>
-    <a href="index.html" class="here" aria-current="page">Home</a>
-    <a href="learning-path.html">Learning path</a>
-    <a href="lif-neuron-playground/">Neuron playground</a>
-    <a href="snn-network-playground/">Network playground</a>
-    <a href="roadmap.html">Roadmap</a>
+    <a href="/" class="here" aria-current="page">Home</a>
+    <a href="/learning-path.html">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
     <a href="https://github.com/spiyk">GitHub</a>
   </nav>
 </header>
@@ -37,9 +38,9 @@
 <div class="hero">
   <h1>Learn neuromorphic computing without expensive hardware</h1>
   <p>Spiyk builds free, open-source tools and lessons that make brain-inspired computing easy to understand, try and build with. For students, self-taught developers and working engineers, anywhere in the world.</p>
-  <a class="btn main" href="learning-path.html">Start the learning path</a>
-  <a class="btn" href="lif-neuron-playground/">Neuron playground</a>
-  <a class="btn" href="snn-network-playground/">Network playground</a>
+  <a class="btn main" href="/learning-path.html">Start the learning path</a>
+  <a class="btn" href="/lif-neuron-playground/">Neuron playground</a>
+  <a class="btn" href="/snn-network-playground/">Network playground</a>
 </div>
 
 <section>
@@ -49,25 +50,17 @@
 
 <section>
   <h2>Available today</h2>
-  <div class="card">
-    <h3><a href="learning-path.html">Learning path</a> <span class="tag ready">5 of 8 lessons</span></h3>
-    <p>From your first spiking neuron to fixed-point hardware limits. Unfinished lessons are not linked.</p>
-  </div>
-  <div class="card">
-    <h3><a href="lif-neuron-playground/">LIF Neuron Playground</a> <span class="tag ready">live</span></h3>
-    <p>A browser-based leaky integrate-and-fire neuron simulator. No install; runs on older laptops and phones.</p>
-  </div>
-  <div class="card">
-    <h3><a href="snn-network-playground/">Spiking Network Playground</a> <span class="tag ready">live</span></h3>
-    <p>50 spiking neurons run twice on the same input, in decimal numbers and in whole-number fixed-point, side by side.</p>
-  </div>
+  <div class="card"><h3><a href="/learning-path.html">Learning path</a> <span class="tag ready">5 of 8 lessons</span></h3><p>From your first spiking neuron to fixed-point hardware limits. Unfinished lessons are not linked.</p></div>
+  <div class="card"><h3><a href="/lif-neuron-playground/">LIF Neuron Playground</a> <span class="tag ready">live</span></h3><p>A browser-based leaky integrate-and-fire neuron simulator. No install; runs on older laptops and phones.</p></div>
+  <div class="card"><h3><a href="/snn-network-playground/">Spiking Network Playground</a> <span class="tag ready">live</span></h3><p>50 spiking neurons run twice on the same input, in decimal numbers and in whole-number fixed-point, side by side.</p></div>
+  <div class="card"><h3><a href="/hardware/">Hardware guides</a> <span class="tag ready">new</span></h3><p>What counts as neuromorphic, which hardware to choose, which simulators to use, how to reach real neuromorphic hardware remotely, and how to measure claims honestly.</p></div>
 </section>
 
 <section>
   <h2>Coming next</h2>
   <div class="grid two">
-    <div class="card"><h3>FPGA neuron</h3><p>Verilog on a low-cost iCE40 board.</p></div>
     <div class="card"><h3>Remaining lessons</h3><p>snnTorch on Colab, a neuron in Verilog, and the hardware landscape.</p></div>
+    <div class="card"><h3>Hardware projects</h3><p>Rust on a microcontroller and a neuron on an iCE40 FPGA, in preparation. They are published only after they are built, tested and checked.</p></div>
   </div>
 </section>
 
@@ -78,7 +71,7 @@
 </main>
 <footer>
   Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
- <a href="about.html">About this site</a>.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
   <br><a rel="me" href="https://mastodon.social/@Soumen_Mukherjee">Mastodon</a>
 </footer>
 </body>

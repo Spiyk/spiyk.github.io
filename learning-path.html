@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuromorphic Computing Learning Path for Beginners | Spiyk</title>
 <meta name="description" content="A free step-by-step learning path from your first spiking neuron to fixed-point hardware limits, with interactive playgrounds.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 <link rel="canonical" href="https://spiyk.github.io/learning-path.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spiyk">
@@ -18,13 +18,14 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="index.html">SPIYK</a>
+  <a class="logo" href="/">SPIYK</a>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="learning-path.html" class="here" aria-current="page">Learning path</a>
-    <a href="lif-neuron-playground/">Neuron playground</a>
-    <a href="snn-network-playground/">Network playground</a>
-    <a href="roadmap.html">Roadmap</a>
+    <a href="/">Home</a>
+    <a href="/learning-path.html" class="here" aria-current="page">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
     <a href="https://github.com/spiyk">GitHub</a>
   </nav>
 </header>
@@ -34,29 +35,19 @@
   <p>Eight steps from your first spiking neuron to real hardware, using free tools. Lessons are added as they are written and tested; unfinished ones are not linked.</p>
 </div>
 
-<div class="card"><h3>1. <a href="lesson-1.html">What is neuromorphic computing, and why?</a> <span class="tag ready">lesson ready</span></h3>
-<p>Brains versus conventional chips, energy use, where this is used today, and honest limits.</p></div>
+<div class="card"><h3><a href="/lesson-1.html">1. What is neuromorphic computing, and why?</a> <span class="tag ready">lesson ready</span></h3><p>Brains versus conventional chips, energy use, where this is used today, and honest limits.</p></div>
+<div class="card"><h3><a href="/lesson-2.html">2. The spiking neuron (LIF)</a> <span class="tag ready">lesson ready</span></h3><p>Integrate, leak, fire. Read the lesson, then use the <a href="/lif-neuron-playground/">interactive playground</a>.</p></div>
+<div class="card"><h3><a href="/lesson-3.html">3. Encoding information as spikes</a> <span class="tag ready">lesson ready</span></h3><p>Rate coding, temporal coding and event-based data. Pairs with the <a href="/lif-neuron-playground/">LIF playground</a>.</p></div>
+<div class="card"><h3><a href="/lesson-4.html">4. A small network and the raster plot</a> <span class="tag ready">lesson ready</span></h3><p>Connect neurons and read what the network is doing. Pairs with the <a href="/snn-network-playground/">network playground</a>.</p></div>
+<div class="card"><h3>5. Your first model with snnTorch <span class="tag">coming soon</span></h3><p>Train a small spiking network on free Google Colab. Requires Python basics.</p></div>
+<div class="card"><h3><a href="/lesson-6.html">6. Fixed-point and quantization</a> <span class="tag ready">lesson ready</span></h3><p>Why hardware uses small integers, and what it costs. Pairs with the <a href="/snn-network-playground/">network playground</a>.</p></div>
+<div class="card"><h3>7. A neuron in Verilog on an iCE40 FPGA <span class="tag">coming soon</span></h3><p>Write, simulate and run a hardware neuron with open-source tools.</p></div>
+<div class="card"><h3>8. The hardware landscape <span class="tag">coming soon</span></h3><p>Loihi, SpiNNaker, Akida and others: what exists, what is accessible, what is not.</p></div>
 
-<div class="card"><h3>2. <a href="lesson-2.html">The spiking neuron (LIF)</a> <span class="tag ready">lesson ready</span></h3>
-<p>Integrate, leak, fire. Read the lesson, then use the <a href="lif-neuron-playground/">interactive playground</a>.</p></div>
-
-<div class="card"><h3>3. <a href="lesson-3.html">Encoding information as spikes</a> <span class="tag ready">lesson ready</span></h3>
-<p>Rate coding, temporal coding and event-based data. Pairs with the <a href="lif-neuron-playground/">LIF playground</a>.</p></div>
-
-<div class="card"><h3>4. <a href="lesson-4.html">A small network and the raster plot</a> <span class="tag ready">lesson ready</span></h3>
-<p>Connect neurons and read what the network is doing. Pairs with the <a href="snn-network-playground/">network playground</a>.</p></div>
-
-<div class="card"><h3>5. Your first model with snnTorch <span class="tag">coming soon</span></h3>
-<p>Train a small spiking network on free Google Colab. Requires Python basics.</p></div>
-
-<div class="card"><h3>6. <a href="lesson-6.html">Fixed-point and quantization</a> <span class="tag ready">lesson ready</span></h3>
-<p>Why hardware uses small integers, and what it costs. Pairs with the <a href="snn-network-playground/">network playground</a>.</p></div>
-
-<div class="card"><h3>7. A neuron in Verilog on an iCE40 FPGA <span class="tag">coming soon</span></h3>
-<p>Write, simulate and run a hardware neuron with open-source tools.</p></div>
-
-<div class="card"><h3>8. The hardware landscape <span class="tag">coming soon</span></h3>
-<p>Loihi, SpiNNaker, Akida and others: what exists, what is accessible, what is not.</p></div>
+<section>
+  <h2>Hardware guides</h2>
+  <p>Questions about hardware come up early. These guides answer them without assuming you own any: <a href="/hardware/guides/what-counts-as-neuromorphic.html">what counts as neuromorphic</a>, <a href="/hardware/guides/choosing-hardware.html">choosing hardware</a>, <a href="/hardware/guides/simulators.html">simulators</a>, <a href="/hardware/guides/remote-neuromorphic-hardware.html">remote access to real neuromorphic hardware</a> and <a href="/hardware/guides/measuring-claims.html">measuring claims</a>.</p>
+</section>
 
 <section>
   <h2>Free resources to use alongside</h2>
@@ -68,7 +59,7 @@
 </main>
 <footer>
   Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
- <a href="about.html">About this site</a>.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
 </footer>
 </body>
 </html>
