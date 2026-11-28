@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing Hardware: ESP32, Small FPGA or Neuromorphic Chip | Spiyk</title>
+<meta name="description" content="What ESP32-class boards, a small iCE40 FPGA and real neuromorphic hardware offer for spiking networks, with sources and clearly marked estimates.">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://spiyk.github.io/hardware/guides/choosing-hardware.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spiyk">
+<meta property="og:title" content="Choosing Hardware: ESP32, Small FPGA or Neuromorphic Chip | Spiyk">
+<meta property="og:description" content="What ESP32-class boards, a small iCE40 FPGA and real neuromorphic hardware offer for spiking networks, with sources and clearly marked estimates.">
+<meta property="og:url" content="https://spiyk.github.io/hardware/guides/choosing-hardware.html">
+<meta property="og:image" content="https://spiyk.github.io/og-image.png">
+<meta property="og:image:alt" content="Spiyk logo: a purple brain connected to a computer mouse, with the tagline Open, low-cost neuromorphic computing for everyone.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">SPIYK</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/learning-path.html">Learning path</a>
+    <a href="/lif-neuron-playground/">Neuron playground</a>
+    <a href="/snn-network-playground/">Network playground</a>
+    <a href="/hardware/" class="here" aria-current="page">Hardware</a>
+    <a href="/roadmap.html">Roadmap</a>
+    <a href="https://github.com/spiyk">GitHub</a>
+  </nav>
+</header>
+<main class="lesson">
+<p class="meta" aria-label="Breadcrumb"><a href="/hardware/">Hardware</a> &rsaquo; Guides &rsaquo; Choosing hardware</p>
+<h1>Choosing hardware</h1>
+<p class="meta">Last checked: November 2026</p>
+
+<p>There is no single best choice. The right hardware depends on what you want to learn or show. Nothing here needs to be bought to get started: see the <a href="/hardware/">levels</a>.</p>
+
+<h2>What the parts offer</h2>
+<p>Figures from Espressif's chip comparison and from Lattice's iCE40 UltraPlus family data. Variants differ, so check the datasheet of the exact part.</p>
+<div class="tablewrap"><table>
+<tr><th>Part</th><th>Compute</th><th>Memory</th></tr>
+<tr><td>ESP32-C3</td><td>One RISC-V core, 160 MHz</td><td>400 KB SRAM</td></tr>
+<tr><td>ESP32-S3</td><td>Two cores, 240 MHz</td><td>512 KB SRAM</td></tr>
+<tr><td>ESP32</td><td>Two cores, up to 240 MHz</td><td>520 KB SRAM</td></tr>
+<tr><td>iCE40UP5K FPGA</td><td>5,280 LUT4 logic cells, 8 DSP blocks, 48 MHz internal oscillator</td><td>About 15 KB block RAM (120 kbit) and 128 KB SPRAM (1,024 kbit)</td></tr>
+</table></div>
+
+<h2>What might fit: estimates</h2>
+<p class="note">These are back-of-envelope estimates for a sparse, event-driven spiking network with 1 ms time steps. They are not measurements. Build, measure and replace them.</p>
+<div class="tablewrap"><table>
+<tr><th>Approach</th><th>Rough capacity</th><th>What limits it</th></tr>
+<tr><td>Software on an ESP32-C3</td><td>About 1,000 to 3,000 neurons</td><td>CPU time per step, and 400 KB of memory</td></tr>
+<tr><td>iCE40UP5K, fully parallel</td><td>Tens of neurons, perhaps up to about 100 with very small widths</td><td>Logic cells: every synapse needs its own adder</td></tr>
+<tr><td>iCE40UP5K, one shared engine, dense connections</td><td>Roughly 300 to 500 neurons</td><td>Memory: a dense network needs N times N weights</td></tr>
+<tr><td>iCE40UP5K, one shared engine, sparse connections</td><td>Roughly 1,000 to 2,000 neurons</td><td>Memory and operations per step</td></tr>
+</table></div>
+<p>So a small FPGA is not automatically able to hold more neurons than a microcontroller. Its strengths are elsewhere.</p>
+
+<h2>Where each one helps</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>ESP32-class board</th><th>Small FPGA</th><th>Real neuromorphic hardware</th></tr>
+<tr><td>Effort to start</td><td>Low</td><td>High</td><td>Depends on the vendor tools</td></tr>
+<tr><td>Predictable timing</td><td>Affected by the software around it</td><td>Fixed, cycle by cycle</td><td>Designed for it</td></tr>
+<tr><td>Custom bit widths</td><td>Usually 8, 16 or 32 bits</td><td>Any width</td><td>Fixed by the chip</td></tr>
+<tr><td>Learning value</td><td>Edge deployment and software</td><td>Hardware structure, memory and clock cycles</td><td>How the real thing behaves</td></tr>
+<tr><td>Cost to try</td><td>Low</td><td>Low to moderate</td><td>Often high, but see <a href="/hardware/guides/remote-neuromorphic-hardware.html">remote access</a></td></tr>
+</table></div>
+
+<h2>TinyML on an FPGA</h2>
+<p>Inference works. Open-source flows such as hls4ml and FINN turn a trained network into an FPGA design; published MLPerf Tiny entries built with them report latencies as low as 20 µs and as low as 30 µJ per inference on their boards. According to the material checked, those flows target larger FPGAs than the iCE40UP5K, so verify before assuming they fit. Training is normally done on a PC and the trained, quantized weights are loaded into the FPGA. On a very small FPGA, only simple local learning rules are realistic on the chip itself.</p>
+
+<h2>Real neuromorphic development kits</h2>
+<ul>
+  <li>BrainChip announced an AKD1500 Raspberry Pi 5 kit at US$1,295 in October 2026, with its MetaTF software announced as free.</li>
+  <li>Innatera opened a Developer Program for its Pulsar processor in November 2026, with hardware offered through DigiKey. Check the price there.</li>
+  <li>SynSense has offered development kits for its Speck and Xylo chips. Check current availability.</li>
+</ul>
+<p>Prices and availability change. Most learners will reach real neuromorphic hardware more cheaply by <a href="/hardware/guides/remote-neuromorphic-hardware.html">remote access</a>.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.0/esp32c3/hw-reference/chip-series-comparison.html">Espressif chip series comparison (ESP32-C3)</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.0/esp32/hw-reference/chip-series-comparison.html">Espressif chip series comparison (ESP32)</a></li><li><a href="https://arxiv.org/pdf/2206.11791">Open-source FPGA-ML codesign for the MLPerf Tiny Benchmark</a></li><li><a href="https://www.design-reuse.com/news/202531362-brainchip-launches-akd1500-raspberry-pi-5-kit-giving-developers-a-direct-path-from-prototype-to-production/">BrainChip AKD1500 Raspberry Pi 5 kit announcement (Design and Reuse)</a></li><li><a href="https://www.jonpeddie.com/techwatch/innatera-opens-pulsar-to-sensor-developers/">Innatera opens Pulsar to sensor developers (Jon Peddie Research)</a></li></ul>
+<p class="note">Checked in November 2026. Pages change, so verify at the source before relying on a figure, price or condition.</p>
+</main>
+<footer>
+  Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
+  Developed with the help of AI tools. <a href="/about.html">About this site</a>.
+</footer>
+</body>
+</html>

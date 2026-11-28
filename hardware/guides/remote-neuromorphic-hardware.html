@@ -39,13 +39,13 @@
 <h2>EBRAINS: SpiNNaker and BrainScaleS</h2>
 <p>The EBRAINS neuromorphic platform offers access to the SpiNNaker system in Manchester and the BrainScaleS system in Heidelberg. Its pages say access is free for tests and for accepted research projects, and the SpiNNaker page says test access is free and needs no project description.</p>
 <p>The process described on its pages: create a free EBRAINS account, then email the neuromorphic team with your username. They set up a workspace with a test quota and examples.</p>
-<p class="note">What I could not confirm: whether independent individuals without an institution are accepted, how long it takes, and how large the quota is. The email address and steps are on the EBRAINS "Getting access" page; use that page, not this one.</p>
+<p class="note">Not confirmed in the sources checked (November 2026): whether independent individuals without an institution are accepted, how long it takes, and how large the quota is. EBRAINS's own "Getting access" page is the authoritative source for the email address and the steps. Follow that page rather than this summary.</p>
 
 <h2>BrainChip Akida</h2>
-<p>BrainChip has a cloud platform for developers that gives access to Akida hardware without owning it. I did not find its pricing or any free tier. BrainChip's MetaTF software was announced as free of charge in October 2026.</p>
+<p>BrainChip has a cloud platform for developers that gives access to Akida hardware without owning it. No pricing or free tier was found in the sources checked. BrainChip's MetaTF software was announced as free of charge in October 2026.</p>
 
 <h2>SpiNNcloud</h2>
-<p>SpiNNcloud Systems has announced SpiNNaker 2 as a cloud service. It is commercial; I did not find prices.</p>
+<p>SpiNNcloud Systems has announced SpiNNaker 2 as a cloud service. It is commercial; no prices were found in the sources checked.</p>
 
 <h2>Innatera</h2>
 <p>Innatera opened a Developer Program for its Pulsar processor in November 2026, with hardware and tools offered through DigiKey. Check the price and terms there.</p>
@@ -54,11 +54,13 @@
 <p>Free tools such as Intel Lava, SynSense Rockpool and BrainChip MetaTF model real chips on your own computer. Results from them are simulations under a chip's constraints. They are not runs on the chip.</p>
 
 <h2>How to word a result</h2>
+<p>Words in square brackets are placeholders. Replace them with your own details.</p>
 <ul>
-  <li>Ran on real hardware remotely: "Executed on [system] via [provider], [date]."</li>
-  <li>Used a vendor simulator: "Simulated under [chip] constraints with [tool and version]."</li>
+  <li>Ran on real hardware remotely: "Executed on [system] via [provider], [date]." Example format: "Executed on SpiNNaker via EBRAINS test access, 12 December 2026."</li>
+  <li>Used a vendor simulator: "Simulated under [chip] constraints with [tool and version]." Example format: "Simulated under Akida constraints with MetaTF 2.x."</li>
   <li>State what was measured and what was not. Power is often not available remotely.</li>
 </ul>
+<p class="note">The examples show the format only. Write a result like this only if you really ran it.</p>
 
 <h2>Practical cautions</h2>
 <ul>
@@ -66,6 +68,9 @@
   <li>Each system has its own software. Your own code will probably not run unchanged, so start with the provider's official examples.</li>
   <li>Results from different systems are not directly comparable unless the model and task are the same.</li>
 </ul>
+<h2>Sources</h2>
+<ul><li><a href="https://wiki-jsc.ebrains.eu/bin/view/Collabs/neuromorphic/">EBRAINS neuromorphic computing</a></li><li><a href="https://wiki.ebrains.eu/bin/view/Collabs/neuromorphic/Getting%20access/">EBRAINS: getting access</a></li><li><a href="https://www.allaboutcircuits.com/news/brainchips-cloud-platform-lets-developers-to-use-its-neuromorphic-tech/">BrainChip cloud platform (All About Circuits)</a></li><li><a href="https://heise.de/en/news/Neuromorphic-supercomputer-SpiNNaker-2-can-be-rented-in-the-cloud-9712597.html">SpiNNaker 2 in the cloud (heise)</a></li><li><a href="https://www.jonpeddie.com/techwatch/innatera-opens-pulsar-to-sensor-developers/">Innatera opens Pulsar to sensor developers (Jon Peddie Research)</a></li><li><a href="https://www.design-reuse.com/news/202531362-brainchip-launches-akd1500-raspberry-pi-5-kit-giving-developers-a-direct-path-from-prototype-to-production/">BrainChip AKD1500 Raspberry Pi 5 kit announcement (Design and Reuse)</a></li></ul>
+<p class="note">Checked in November 2026. Pages change, so verify at the source before relying on a figure, price or condition.</p>
 </main>
 <footer>
   Spiyk is an early, open-source project. Code is MIT licensed; lesson text is CC BY 4.0.
